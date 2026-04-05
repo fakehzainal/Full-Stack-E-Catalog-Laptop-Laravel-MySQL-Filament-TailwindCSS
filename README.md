@@ -1,58 +1,362 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# E-Catalog Laptop
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Project ini adalah aplikasi katalog laptop berbasis Laravel 13 dan Filament. README ini ditulis sebagai panduan setup untuk orang lain agar project bisa dijalankan dengan lancar dari nol tanpa kebingungan.
 
-## About Laravel
+## Gambaran Singkat
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+Fitur utama project ini:
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+- Admin panel di `/admin`
+- Manajemen data `Merk`
+- Manajemen data `Kategori`
+- Manajemen data `Laptop`
+- Upload gambar laptop ke disk `public`
+- Dashboard statistik laptop
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+Tech stack yang digunakan:
 
-## Learning Laravel
+- PHP `^8.3`
+- Laravel `^13`
+- Filament `~5.0`
+- MySQL atau MariaDB
+- Node.js + npm
+- Vite + Tailwind CSS
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+## Persiapan Sebelum Setup
 
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+Pastikan di komputer yang akan digunakan sudah tersedia:
 
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
+- PHP 8.3 atau lebih baru
+- Composer
+- Node.js versi LTS dan npm
+- MySQL atau MariaDB aktif
 
-## Agentic Development
+Ekstensi PHP yang umum dibutuhkan Laravel:
 
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
+- `bcmath`
+- `ctype`
+- `fileinfo`
+- `json`
+- `mbstring`
+- `openssl`
+- `pdo`
+- `pdo_mysql`
+- `tokenizer`
+- `xml`
+
+Jika menggunakan Laravel Herd di Windows, pastikan:
+
+- Herd sudah berjalan
+- Versi PHP yang aktif kompatibel
+- MySQL sudah tersedia dan bisa diakses
+
+## Langkah Setup Dari Nol
+
+Ikuti urutan ini tanpa melewati langkah.
+
+### 1. Ambil source code project
+
+Jika project belum ada di komputer:
 
 ```bash
-composer require laravel/boost --dev
-
-php artisan boost:install
+git clone <url-repository>
+cd katalog-laptop
 ```
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+Jika project sudah ada, masuk ke folder project:
 
-## Contributing
+```bash
+cd katalog-laptop
+```
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+### 2. Install dependency backend dan frontend
 
-## Code of Conduct
+```bash
+composer install
+npm install
+```
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+Tunggu sampai proses selesai tanpa error.
 
-## Security Vulnerabilities
+### 3. Buat file environment
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+Copy file `.env.example` menjadi `.env`.
 
-## License
+Windows PowerShell:
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+```powershell
+Copy-Item .env.example .env
+```
+
+macOS atau Linux:
+
+```bash
+cp .env.example .env
+```
+
+Jika file `.env` sudah ada, langkah ini tidak perlu diulang.
+
+### 4. Buat database MySQL
+
+Buat database baru di MySQL atau MariaDB, misalnya:
+
+```sql
+CREATE DATABASE katalog_laptop;
+```
+
+Nama database boleh berbeda, tetapi harus sama dengan isi `DB_DATABASE` pada `.env`.
+
+### 5. Atur koneksi database di `.env`
+
+Buka file `.env`, lalu sesuaikan bagian ini:
+
+```env
+APP_NAME="E-Catalog Laptop"
+APP_ENV=local
+APP_DEBUG=true
+APP_URL=http://localhost:8000
+
+DB_CONNECTION=mysql
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_DATABASE=katalog_laptop
+DB_USERNAME=root
+DB_PASSWORD=
+```
+
+Sesuaikan:
+
+- `DB_HOST` dengan host database
+- `DB_PORT` dengan port MySQL
+- `DB_DATABASE` dengan nama database yang sudah dibuat
+- `DB_USERNAME` dan `DB_PASSWORD` dengan akun MySQL yang valid
+- `APP_URL` dengan URL lokal yang dipakai
+
+### 6. Generate application key
+
+```bash
+php artisan key:generate
+```
+
+Jika berhasil, Laravel akan mengisi `APP_KEY` otomatis di `.env`.
+
+### 7. Jalankan migration
+
+```bash
+php artisan migrate
+```
+
+Perintah ini akan membuat seluruh tabel yang dibutuhkan project.
+
+### 8. Isi data awal
+
+```bash
+php artisan db:seed
+```
+
+Seeder bawaan akan membuat user login default:
+
+- Email: `test@example.com`
+- Password: `password`
+
+Jika nanti Anda mengubah seeder, kredensial ini bisa ikut berubah.
+
+### 9. Buat symbolic link untuk file upload
+
+```bash
+php artisan storage:link
+```
+
+Langkah ini wajib karena gambar laptop disimpan di disk `public`. Tanpa langkah ini, gambar upload biasanya tidak tampil.
+
+### 10. Build asset frontend
+
+Untuk build production:
+
+```bash
+npm run build
+```
+
+Untuk development dengan hot reload:
+
+```bash
+npm run dev
+```
+
+## Cara Menjalankan Project
+
+Ada dua cara yang aman dipakai.
+
+### Opsi 1. Jalankan mode development lengkap
+
+```bash
+composer run dev
+```
+
+Perintah ini akan menjalankan:
+
+- server Laravel
+- queue listener
+- Vite dev server
+
+Mode ini cocok untuk pengembangan harian.
+
+### Opsi 2. Jalankan manual per terminal
+
+Terminal 1:
+
+```bash
+php artisan serve
+```
+
+Terminal 2:
+
+```bash
+npm run dev
+```
+
+Terminal 3:
+
+```bash
+php artisan queue:listen --tries=1
+```
+
+Jika project tidak sedang memakai proses queue tertentu, terminal ketiga bisa tidak terlalu penting, tetapi aman untuk tetap dijalankan karena sudah menjadi bagian script development project ini.
+
+## Cara Akses Aplikasi
+
+Jika menggunakan `php artisan serve`, buka:
+
+- Frontend Laravel: `http://localhost:8000`
+- Admin panel Filament: `http://localhost:8000/admin`
+
+Login admin dengan akun seed:
+
+- Email: `test@example.com`
+- Password: `password`
+
+## Urutan Setup Paling Aman Untuk Orang Baru
+
+Jika ingin versi paling singkat, gunakan urutan ini:
+
+```bash
+composer install
+npm install
+php artisan key:generate
+php artisan migrate
+php artisan db:seed
+php artisan storage:link
+npm run build
+php artisan serve
+```
+
+Sebelum menjalankan perintah di atas, tetap pastikan file `.env` sudah ada dan konfigurasi MySQL sudah benar.
+
+## Verifikasi Setelah Setup
+
+Setelah setup selesai, pastikan hal-hal berikut berjalan:
+
+1. `php artisan serve` berjalan tanpa error.
+2. `http://localhost:8000/admin` bisa dibuka.
+3. Login dengan `test@example.com` berhasil.
+4. Data `Merk`, `Kategori`, dan `Laptop` bisa dibuka dari panel admin.
+5. Upload gambar laptop berhasil dan gambarnya tampil.
+
+## Troubleshooting
+
+### 1. Error koneksi database
+
+Jika muncul error seperti:
+
+- `SQLSTATE[HY000] [1045] Access denied`
+- `SQLSTATE[HY000] [2002] Connection refused`
+- `Unknown database`
+
+Periksa:
+
+- service MySQL aktif
+- host dan port benar
+- username dan password benar
+- database sudah dibuat
+- ekstensi PHP `pdo_mysql` aktif
+
+### 2. Error `Vite manifest not found`
+
+Jalankan salah satu:
+
+```bash
+npm run build
+```
+
+atau
+
+```bash
+npm run dev
+```
+
+Error ini biasanya terjadi karena asset frontend belum dibuild.
+
+### 3. Gambar upload tidak tampil
+
+Jalankan:
+
+```bash
+php artisan storage:link
+```
+
+Lalu cek apakah folder `public/storage` sudah terbentuk.
+
+### 4. Perubahan `.env` tidak terbaca
+
+Jalankan:
+
+```bash
+php artisan optimize:clear
+```
+
+Kemudian restart server Laravel.
+
+### 5. Error permission atau file tidak bisa ditulis
+
+Pastikan folder berikut bisa ditulis oleh PHP:
+
+- `storage`
+- `bootstrap/cache`
+
+### 6. Seeder atau migrate gagal
+
+Coba jalankan ulang dari kondisi database bersih:
+
+```bash
+php artisan migrate:fresh --seed
+```
+
+Perhatian: perintah ini akan menghapus seluruh tabel yang ada di database project.
+
+## Catatan Penting
+
+- Project ini menggunakan MySQL, bukan SQLite.
+- File `.env` lokal jangan di-commit ke repository.
+- Setelah clone project, jangan langsung menjalankan aplikasi sebelum database dan `.env` selesai dikonfigurasi.
+- Jika ada perubahan package baru dari repository, jalankan ulang `composer install` dan `npm install`.
+
+## Ringkasan Cepat
+
+Checklist setup:
+
+1. Install PHP, Composer, Node.js, dan MySQL.
+2. Copy `.env.example` menjadi `.env`.
+3. Buat database MySQL.
+4. Isi konfigurasi database di `.env`.
+5. Jalankan `composer install`.
+6. Jalankan `npm install`.
+7. Jalankan `php artisan key:generate`.
+8. Jalankan `php artisan migrate`.
+9. Jalankan `php artisan db:seed`.
+10. Jalankan `php artisan storage:link`.
+11. Jalankan `npm run build` atau `npm run dev`.
+12. Buka `/admin` dan login.
+
+## Lisensi
+
+Project ini mengikuti lisensi default Laravel, yaitu MIT.
